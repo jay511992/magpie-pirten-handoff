@@ -1,0 +1,12 @@
+{
+  "name": "pirten-redact",
+  "version": "0.3.0",
+  "description": "Pirten 出站文本脱敏：将正文中的凭据或序列号替换为 [REDACTED]，无法安全替换的字段仍在本地拦截。",
+  "type": "module",
+  "magpie": {
+    "middleware": "./pirten-redact.middleware.js",
+    "options": {
+      "provider": "pirten"
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "name": "magpie-pirten-handoff",
+  "version": "0.6.1",
+  "private": true,
+  "description": "Pirten 供应商规则与百轮交接：禁用子代理、图片改为路径文本、多使用工具；第 70 轮或约 200K 输入、上游致命错误后交接并自动开新会话。",
+  "main": "./src/quality.mjs",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "files": [
+    "src/",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "package:magpie": "pwsh -NoProfile -File scripts/package.ps1",
+    "smoke": "node scripts/smoke.mjs",
+    "smoke:codex": "node scripts/codex-smoke.mjs"
+  },
+  "keywords": [
+    "magpie-plugin",
+    "magpie",
+    "middleware",
+    "codex",
+    "pirten"
+  ],
+  "magpie": {
+    "name": "Pirten 百轮交接",
+    "summary": {
+      "zh": "仅用于 pirten-需要质量。禁用子代理工具、图片改为路径文本、要求多使用工具。第 70 轮或约 200K 输入时交接。",
+      "en": "For pirten only: no subagents, no direct images (paths instead), prefer tools, and hand off at 70 calls or about 200K input tokens."
+    },
+    "hooks": "./src/counter.hooks.mjs",
+    "middleware": "./src/guard.middleware.mjs",
+    "options": {
+      "enabled": true,
+      "gatewayTimeoutMs": 4000,
+      "autoNewSession": true,
+      "compactModel": "qingxiang/gpt-6.1-sol"
+    }
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jay511992/magpie-pirten-handoff.git"
+  },
+  "homepage": "https://github.com/jay511992/magpie-pirten-handoff#readme",
+  "bugs": {
+    "url": "https://github.com/jay511992/magpie-pirten-handoff/issues"
+  }
+}
